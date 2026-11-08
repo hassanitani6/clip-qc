@@ -1,0 +1,39 @@
+name: Bug report
+description: A clip is scored wrongly, a file is rejected, or the tool crashes.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you file:** issues are public. Don't attach footage of people or places you don't want public; the
+        report JSON and a description of the clip (camera, resolution, what's in it) are usually enough.
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Environment (`clip-qc doctor` output)
+      description: Run `clip-qc doctor` and paste the result. Check it first; it should not contain personal details.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The exact error, or what is wrong (a sharp clip flagged soft, a shaky clip scored steady...).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The command you ran, and the relevant rows of the report.
+      render: text
+      placeholder: clip-qc score clips/ -o report.json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
